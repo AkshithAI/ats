@@ -1,0 +1,114 @@
+.applicant-card {
+  padding: var(--space-lg) !important;
+  background: var(--surface_container_lowest);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--outline_variant);
+  transition: all var(--transition-base);
+}
+
+.applicant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-ambient);
+  /* Shift background to a 2% primary tint as per specification - using near-white */
+  background: #fdfdfd; 
+}
+
+.applicant-card.card-pending {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.applicant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+}
+
+.applicant-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.applicant-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm); /* Keep it slightly professional tool-like */
+  background: var(--surface_container_low);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-display);
+  font-weight: 800;
+  font-size: var(--font-lg);
+  flex-shrink: 0;
+}
+
+.applicant-name {
+  font-family: var(--font-family-body); /* Utility Voice */
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.applicant-email {
+  font-size: var(--font-sm);
+  color: var(--on_surface_variant);
+}
+
+.applicant-meta {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-sm);
+}
+
+.meta-item {
+  font-size: var(--font-xs);
+  color: var(--on_surface_variant);
+  background: var(--surface);
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+}
+
+.meta-decay {
+  color: var(--danger-color);
+  background: var(--color-rejected-bg);
+  font-weight: 700;
+}
+
+.meta-rank {
+  color: var(--color-waitlisted);
+  background: var(--color-waitlisted-bg);
+  font-weight: 700;
+}
+
+.applicant-deadline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-pending-bg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+}
+
+.deadline-label {
+  font-size: var(--font-xs);
+  color: var(--color-pending);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.applicant-actions {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  /* "No-Line" Rule */
+  border-top: none;
+}

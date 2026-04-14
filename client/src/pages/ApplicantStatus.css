@@ -1,0 +1,372 @@
+/* ─── My Applications Page ─────────────────────────────────────────────────── */
+
+.my-applications-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+/* ─── Stats Strip ──────────────────────────────────────────────────────────── */
+.my-apps-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  background: var(--bg-glass);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+}
+
+.my-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.my-stat-value {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.my-stat-label {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.my-stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--bg-glass-border);
+}
+
+/* ─── Empty State ──────────────────────────────────────────────────────────── */
+.my-apps-empty {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-xl);
+  max-width: 500px;
+  margin: var(--space-xl) auto;
+}
+
+.my-apps-empty .empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.my-apps-empty h3 {
+  font-size: var(--font-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.my-apps-empty p {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  line-height: 1.6;
+}
+
+/* ─── Application Cards List ───────────────────────────────────────────────── */
+.my-apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.my-app-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.my-app-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.my-app-card.expanded {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.my-app-card.card-pending {
+  border-left: 3px solid var(--color-pending_response, var(--color-active));
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  50% { box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.15); }
+}
+
+.my-app-card.card-terminal {
+  opacity: 0.7;
+}
+
+.my-app-card.card-terminal:hover {
+  opacity: 1;
+}
+
+/* ─── Card Header ──────────────────────────────────────────────────────────── */
+.my-app-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  gap: var(--space-md);
+  min-height: 64px;
+}
+
+.my-app-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.my-app-job-title {
+  font-size: var(--font-base);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.my-app-company {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.my-app-card-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.my-app-rank {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-waitlisted);
+  background: rgba(59, 130, 246, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.my-app-chevron {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+  line-height: 1;
+}
+
+.my-app-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* ─── Pending Hint (collapsed state) ───────────────────────────────────────── */
+.my-app-pending-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-lg) var(--space-sm);
+  font-size: var(--font-xs);
+  color: var(--color-pending_response, #f59e0b);
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ─── Card Body (expanded) ─────────────────────────────────────────────────── */
+.my-app-card-body {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--bg-glass-border);
+}
+
+/* ─── Meta Grid ────────────────────────────────────────────────────────────── */
+.my-app-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.my-app-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.meta-value {
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.meta-code {
+  font-size: var(--font-xs);
+  font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  background: var(--bg-elevated);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+/* ─── Waitlist Info ────────────────────────────────────────────────────────── */
+.my-app-waitlist-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(59, 130, 246, 0.06);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+}
+
+.queue-position-display {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.queue-hash {
+  font-size: var(--font-lg);
+  color: var(--color-waitlisted);
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.queue-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-waitlisted);
+  line-height: 1;
+}
+
+.queue-label {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.queue-decay-note {
+  font-size: var(--font-xs);
+  color: var(--color-pending_response, #f59e0b);
+  background: rgba(245, 158, 11, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ─── Pending Response Section ─────────────────────────────────────────────── */
+.my-app-pending-section {
+  margin-bottom: var(--space-md);
+}
+
+.pending-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(249, 115, 22, 0.08));
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.pending-banner h3 {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--font-lg);
+}
+
+.pending-banner p {
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-sm);
+}
+
+.pending-countdown {
+  margin-bottom: var(--space-md);
+}
+
+/* ─── Actions ──────────────────────────────────────────────────────────────── */
+.my-app-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--bg-glass-border);
+  margin-top: var(--space-sm);
+}
+
+/* ─── Terminal Info ────────────────────────────────────────────────────────── */
+.my-app-terminal-info {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.terminal-hired {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-hired, #10b981);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.terminal-rejected {
+  background: rgba(239, 68, 68, 0.06);
+  color: var(--color-rejected, #ef4444);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.terminal-withdrawn {
+  background: rgba(107, 114, 128, 0.08);
+  color: var(--text-muted);
+  border: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+/* ─── Timeline ─────────────────────────────────────────────────────────────── */
+.my-app-timeline {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--bg-glass-border);
+  margin-top: var(--space-md);
+}
+
+.my-app-timeline .timeline-section-title {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  color: var(--text-secondary);
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .my-applications-page {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .my-apps-stats {
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .my-app-card-header {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .my-app-card-body {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+
+  .my-app-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

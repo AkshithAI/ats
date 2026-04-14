@@ -1,0 +1,222 @@
+/* ── Login / Register Page ────────────────────────────────── */
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: var(--space-xl);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-card-inner {
+  background: var(--surface_container_lowest);
+  border: 1px solid var(--outline_variant);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.auth-logo-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-gradient);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin: 0 auto var(--space-md);
+  box-shadow: var(--shadow-glow);
+}
+
+.auth-logo h2 {
+  font-size: var(--font-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.auth-logo p {
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Tabs (Login / Register) */
+.auth-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+  background: var(--surface_container_low);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.auth-tab.active {
+  background: var(--accent-gradient);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-tab:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.auth-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.auth-form .form-label {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.auth-form .form-input,
+.auth-form .form-select {
+  padding: var(--space-md);
+  font-size: var(--font-base);
+}
+
+.auth-submit {
+  margin-top: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-base);
+  width: 100%;
+}
+
+/* Role Selector */
+.role-selector {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.role-option {
+  flex: 1;
+  padding: var(--space-md);
+  background: var(--surface_container_low);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.role-option:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.role-option.selected {
+  border-color: var(--accent-primary);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.role-option-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-xs);
+}
+
+.role-option-label {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.role-option-desc {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Error */
+.auth-error {
+  background: var(--color-rejected-bg);
+  color: var(--color-rejected);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  animation: slideUp var(--transition-fast) ease-out;
+}
+
+/* Demo credentials card */
+.auth-demo {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: rgba(129, 140, 248, 0.06);
+  border: 1px dashed rgba(129, 140, 248, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.auth-demo-title {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.auth-demo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xs) 0;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.auth-demo-row code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: var(--font-xs);
+  background: var(--surface_container_low);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .auth-card-inner {
+    padding: var(--space-lg);
+  }
+
+  .role-selector {
+    flex-direction: column;
+  }
+}

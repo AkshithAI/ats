@@ -1,0 +1,115 @@
+/* Landing Page Styles */
+.landing {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-2xl) 0;
+}
+
+.landing-hero {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.landing-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-3xl);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+  color: var(--primary);
+}
+
+.landing-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: var(--primary); /* Fallback */
+}
+
+.landing-subtitle {
+  font-family: var(--font-family-body);
+  font-size: var(--font-xl);
+  color: var(--on_surface_variant);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-2xl);
+}
+
+.landing-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: var(--surface_container_lowest);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.landing-card h3 {
+  font-size: var(--font-2xl);
+  font-weight: 800;
+}
+
+.landing-card p {
+  color: var(--on_surface_variant);
+  font-size: var(--font-base);
+  line-height: 1.6;
+}
+
+.landing-form {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.landing-form .form-input {
+  flex: 1;
+}
+
+/* "No-Line" rule for dividers */
+.landing-divider {
+  text-align: center;
+  color: var(--on_surface_variant);
+  font-size: var(--font-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: var(--space-md) 0;
+  position: relative;
+  font-weight: 700;
+}
+
+.landing-divider::before,
+.landing-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 35%;
+  height: 2px;
+  background: var(--surface_container_low); /* Soft tonal shift rather than hard line */
+}
+
+.landing-divider::before {
+  left: 0;
+}
+
+.landing-divider::after {
+  right: 0;
+}
+
+@media (max-width: 768px) {
+  .landing-title {
+    font-size: 2.5rem;
+  }
+
+  .landing-cards {
+    grid-template-columns: 1fr;
+  }
+}

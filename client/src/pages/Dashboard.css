@@ -1,0 +1,128 @@
+.dashboard-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-2xl); /* Huge gaps for breathing room */
+}
+
+.job-card {
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border-radius: var(--radius-xl);
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+  /* Use ambient shadow instead of glow */
+  box-shadow: var(--shadow-ambient);
+}
+
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.job-card-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.job-card-desc {
+  font-size: var(--font-base);
+  color: var(--on_surface_variant);
+  margin-bottom: var(--space-lg);
+  line-height: 1.6;
+}
+
+.job-card-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--surface_container_low);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+}
+
+.job-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.job-stat-value {
+  font-family: var(--font-family-display);
+  font-size: var(--font-2xl);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.stat-active { color: var(--color-active); }
+.stat-waitlisted { color: var(--color-waitlisted); }
+.stat-capacity { color: var(--primary); }
+
+.job-stat-label {
+  font-size: var(--font-xs);
+  color: var(--on_surface_variant);
+  margin-top: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+/* "No-Line" Rule - use negative space or soft color block, or remove divider */
+.job-stat-divider {
+  width: 2px;
+  height: 28px;
+  background: var(--surface); /* Just a tonal shift */
+  border-radius: var(--radius-full);
+}
+
+.job-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+.job-card-meta {
+  font-size: var(--font-xs);
+  color: var(--on_surface_variant);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.job-card-arrow {
+  font-size: var(--font-xl);
+  color: var(--on_surface_variant);
+  transition: transform var(--transition-fast);
+}
+
+.job-card:hover .job-card-arrow {
+  transform: translateX(8px);
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .dashboard-header-row {
+    flex-direction: column;
+  }
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+}

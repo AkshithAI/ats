@@ -1,0 +1,80 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-body);
+  font-weight: 700;
+  font-size: var(--font-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-sm {
+  padding: 2px 8px;
+  font-size: 0.625rem;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Active */
+.badge-active {
+  background: var(--color-active-bg);
+  color: var(--color-active);
+}
+.badge-active .badge-dot {
+  background: var(--color-active);
+  /* Removed glow and pulse for minimal style */
+}
+
+/* Pending */
+.badge-pending {
+  background: var(--color-pending-bg);
+  color: var(--color-pending);
+}
+.badge-pending .badge-dot {
+  background: var(--color-pending);
+}
+
+/* Waitlisted */
+.badge-waitlisted {
+  background: var(--color-waitlisted-bg);
+  color: var(--color-waitlisted);
+}
+.badge-waitlisted .badge-dot {
+  background: var(--color-waitlisted);
+}
+
+/* Hired */
+.badge-hired {
+  background: var(--color-hired-bg);
+  color: var(--color-hired);
+}
+.badge-hired .badge-dot {
+  background: var(--color-hired);
+}
+
+/* Rejected */
+.badge-rejected {
+  background: var(--color-rejected-bg);
+  color: var(--color-rejected);
+}
+.badge-rejected .badge-dot {
+  background: var(--color-rejected);
+}
+
+/* Withdrawn */
+.badge-withdrawn {
+  background: var(--color-withdrawn-bg);
+  color: var(--color-withdrawn);
+}
+.badge-withdrawn .badge-dot {
+  background: var(--color-withdrawn);
+}

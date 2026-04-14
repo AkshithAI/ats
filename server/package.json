@@ -1,0 +1,25 @@
+{
+  "name": "ats-pipeline-server",
+  "version": "1.0.0",
+  "description": "Lightweight ATS pipeline backend",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "migrate:up": "node-pg-migrate up --migrations-dir migrations --migration-file-language js",
+    "migrate:down": "node-pg-migrate down --migrations-dir migrations --migration-file-language js",
+    "migrate:create": "node-pg-migrate create --migrations-dir migrations --migration-file-language js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "node-pg-migrate": "^7.7.0"
+  }
+}

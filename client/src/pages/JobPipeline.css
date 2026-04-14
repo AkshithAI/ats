@@ -1,0 +1,143 @@
+.pipeline-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  margin-top: var(--space-md);
+}
+
+.pipeline-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.header-capacity {
+  font-size: var(--font-sm);
+  color: var(--on_surface_variant);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Quick Apply */
+.quick-apply {
+  margin-bottom: var(--space-xl);
+}
+
+.quick-apply-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-xl);
+  font-weight: 800;
+  margin-bottom: var(--space-md);
+  color: var(--primary);
+}
+
+.quick-apply-form {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.quick-apply-form .form-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Tabs (Selection Chips implementation) */
+.pipeline-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  /* No underline to adhere to no-line rule */
+  padding-bottom: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: var(--surface_container_low);
+  border: none;
+  padding: var(--space-xs) var(--space-lg);
+  font-family: var(--font-family-body);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--on_surface_variant);
+  cursor: pointer;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.tab-btn:hover {
+  background: var(--surface_container_highest);
+  color: var(--on_surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--surface_container_lowest); /* White */
+  box-shadow: var(--shadow-ambient);
+}
+
+.audit-section {
+  max-width: 800px;
+}
+
+/* Kanban Board Container (from Stitch Mobile view constraints, we want horizontal scroll on mobile) */
+.board-container {
+  display: flex;
+  gap: var(--space-lg);
+  overflow-x: auto;
+  padding-bottom: var(--space-xl);
+  /* hide scrollbar for cleanliness but allow scroll */
+  scrollbar-width: none; 
+}
+.board-container::-webkit-scrollbar {
+  display: none;
+}
+
+.board-column {
+  min-width: 320px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.board-column-header {
+  font-family: var(--font-family-display);
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--on_surface_variant);
+  margin-bottom: var(--space-xs);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.board-column-count {
+  background: var(--surface_container);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+  font-size: var(--font-xs);
+}
+
+@media (max-width: 768px) {
+  .pipeline-header-row {
+    flex-direction: column;
+  }
+
+  .pipeline-header-meta {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: var(--space-md);
+  }
+
+  .quick-apply-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

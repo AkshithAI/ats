@@ -1,0 +1,163 @@
+/* We rely on horizontal scroll built in JobPipeline.css for the board container */
+.pipeline-board {
+  display: flex !important; /* Force flex since we want Kanban flow on mobile too */
+  gap: var(--space-xl);
+  align-items: flex-start;
+  min-height: 50vh; /* Give space for columns to stretch or just stand */
+}
+
+/* Ensure columns are part of horizontal board */
+.pipeline-column {
+  min-width: 340px; /* Fixed robust width for kanban cards */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-xs);
+  /* Use tonal shift rule instead of line if desired, or completely empty */
+  border-bottom: none;
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-family-display);
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.column-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+}
+
+.dot-active {
+  background: var(--color-active);
+  /* Removed glow for 'soft minimal' */
+}
+
+.dot-waitlisted {
+  background: var(--color-waitlisted);
+}
+
+.dot-terminal {
+  background: var(--color-withdrawn);
+}
+
+.column-count {
+  background: var(--surface_container_low);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-body);
+  font-size: var(--font-sm);
+  font-weight: 800;
+  color: var(--on_surface_variant);
+}
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  /* The "Canvas" area for cards */
+}
+
+/* Waitlist Item (using Monolithic Ethereal card tokens) */
+.waitlist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  background: var(--surface_container_lowest);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) !important;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--outline_variant);
+}
+
+.waitlist-rank {
+  font-family: var(--font-family-display);
+  font-size: var(--font-2xl);
+  font-weight: 800;
+  color: var(--color-waitlisted);
+  min-width: 48px;
+  text-align: center;
+  line-height: 1;
+}
+
+.waitlist-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.waitlist-name {
+  font-family: var(--font-family-body);
+  font-weight: 700;
+  font-size: var(--font-base);
+  color: var(--primary);
+}
+
+.waitlist-email {
+  font-size: var(--font-sm);
+  color: var(--on_surface_variant);
+}
+
+.waitlist-decay {
+  font-size: var(--font-xs);
+  color: var(--danger-color);
+  font-weight: 700;
+  margin-top: var(--space-sm);
+}
+
+/* Terminal Item */
+.terminal-item {
+  padding: var(--space-md) var(--space-lg) !important;
+  background: var(--surface_container_lowest);
+  border: 1px solid var(--outline_variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.terminal-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.terminal-name {
+  font-family: var(--font-family-body);
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--on_surface_variant);
+}
+
+.terminal-status {
+  font-family: var(--font-family-body);
+  font-size: var(--font-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  background: var(--surface_container_low);
+  border-radius: var(--radius-full);
+}
+
+.status-hired { color: var(--color-active); background: var(--color-active-bg); }
+.status-rejected { color: var(--danger-color); background: var(--color-rejected-bg); }
+.status-withdrawn { color: var(--on_surface_variant); background: var(--surface_container); }
+
+@media (max-width: 768px) {
+  /* Retain horizontal layout but tighten widths slightly */
+  .pipeline-column {
+    min-width: 280px;
+  }
+}
