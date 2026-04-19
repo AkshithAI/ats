@@ -7,9 +7,6 @@ const pool = new Pool({
 // Simple query helper for non-transactional queries
 const query = (text, params) => pool.query(text, params);
 
-// Get a client from the pool for transaction support
-const getClient = () => pool.connect();
-
 /**
  * Run a callback inside a database transaction.
  * Automatically handles BEGIN, COMMIT, and ROLLBACK.
@@ -30,4 +27,4 @@ async function withTransaction(callback) {
   }
 }
 
-module.exports = { pool, query, getClient, withTransaction };
+module.exports = { pool, query, withTransaction };

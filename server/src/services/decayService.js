@@ -5,8 +5,6 @@
  */
 
 const pipelineService = require('./pipelineService');
-const auditService = require('./auditService');
-const { STATUS, EVENT_TYPE } = require('../utils/constants');
 
 class DecayService {
   constructor(pool) {

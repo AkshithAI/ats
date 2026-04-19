@@ -1,9 +1,8 @@
 const { query } = require('../config/db');
 const { AppError } = require('../middleware/errorHandler');
-const { validateRequired, validateUUID, validatePositiveInt } = require('../middleware/validateRequest');
+const { validateRequired, validateUUID, validatePositiveInt, validateEmail } = require('../middleware/validateRequest');
 const pipelineService = require('../services/pipelineService');
 const auditService = require('../services/auditService');
-const { validateEmail } = require('../middleware/validateRequest');
 
 /**
  * POST /api/jobs — Create a new job opening
