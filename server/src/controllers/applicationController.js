@@ -110,12 +110,24 @@ async function getMyApplications(req, res) {
     throw new AppError('User email not found in token', 400);
   }
 
+  // Single query with a subquery to derive queue_rank for waitlisted apps,
+  // eliminating the previous N+1 loop that ran a separate COUNT(*) per row.
   const result = await query(
     `SELECT a.id, a.job_id, a.applicant_name, a.applicant_email,
             a.status, a.waitlist_position, a.decay_count,
             a.promoted_at, a.acknowledge_deadline, a.applied_at, a.updated_at,
             jo.title AS job_title, jo.active_capacity, jo.decay_window_hours,
-            c.name AS company_name
+            c.name AS company_name,
+            CASE
+              WHEN a.status = 'waitlisted' AND a.waitlist_position IS NOT NULL THEN (
+                SELECT COUNT(*) + 1
+                FROM applications a2
+                WHERE a2.job_id = a.job_id
+                  AND a2.status = 'waitlisted'
+                  AND a2.waitlist_position < a.waitlist_position
+              )
+              ELSE NULL
+            END AS queue_rank
      FROM applications a
      JOIN job_openings jo ON jo.id = a.job_id
      JOIN companies c ON c.id = jo.company_id
@@ -123,21 +135,6 @@ async function getMyApplications(req, res) {
      ORDER BY a.applied_at DESC`,
     [email]
   );
-
-  // For waitlisted applications, compute queue rank
-  for (const app of result.rows) {
-    if (app.status === 'waitlisted' && app.waitlist_position != null) {
-      const rankResult = await query(
-        `SELECT COUNT(*) + 1 AS queue_rank
-         FROM applications
-         WHERE job_id = $1
-           AND status = 'waitlisted'
-           AND waitlist_position < $2`,
-        [app.job_id, app.waitlist_position]
-      );
-      app.queue_rank = parseInt(rankResult.rows[0].queue_rank, 10);
-    }
-  }
 
   res.json(result.rows);
 }

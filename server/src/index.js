@@ -33,7 +33,6 @@ const DECAY_INTERVAL = parseInt(process.env.DECAY_SWEEP_INTERVAL_MS, 10) || 6000
 app.listen(PORT, () => {
   console.log(`\n🚀 ATS Pipeline Server running on port ${PORT}`);
   console.log(`   Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`   Database: ${process.env.DATABASE_URL ? 'connected' : 'not configured'}`);
   console.log(`   Decay sweep interval: ${DECAY_INTERVAL}ms\n`);
 
   // Start the decay sweep scheduler

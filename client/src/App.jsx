@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './services/authContext';
+import ErrorBoundary from './components/ErrorBoundary';
 import Dashboard from './pages/Dashboard';
 import JobPipeline from './pages/JobPipeline';
 import ApplicantStatus from './pages/ApplicantStatus';
 import Login from './pages/Login';
 import { SparklesIcon, BuildingIcon, UserIcon } from './components/Icons';
+import { api } from './services/api';
 import './index.css';
 import './App.css';
 
@@ -115,47 +117,28 @@ function AppContent() {
               My Applications
             </a>
           )}
-          <div className="app-nav-user" style={{
-            display: 'flex', alignItems: 'center', gap: 'var(--space-sm)',
-            borderLeft: '1px solid var(--bg-glass-border)',
-            paddingLeft: 'var(--space-md)', marginLeft: 'var(--space-sm)'
-          }}>
+          <div className="app-nav-user">
             {user ? (
             <>
-              <span style={{
-                fontSize: 'var(--font-xs)',
-                color: 'var(--text-muted)',
-                display: 'flex', alignItems: 'center', gap: '4px'
-              }}>
-                <span style={{
-                  background: user.role === 'admin' ? 'var(--accent-gradient)' : 'var(--color-active)',
-                  color: 'white',
-                  padding: '1px 6px',
-                  borderRadius: 'var(--radius-full)',
-                  fontSize: '0.65rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                }}>
+              <span className="app-nav-user-info">
+                <span className={`app-nav-role-badge ${user.role === 'admin' ? 'role-admin' : 'role-user'}`}>
                   {user.role}
                 </span>
                 {user.name}
               </span>
               <button
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm app-nav-action-btn"
                 onClick={() => { logout(); navigate('login'); }}
                 id="logout-btn"
-                style={{ fontSize: 'var(--font-xs)', marginLeft: 'var(--space-md)' }}
               >
                 Logout
               </button>
             </>
             ) : (
               <button
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm app-nav-action-btn"
                 onClick={() => navigate('login')}
                 id="login-btn"
-                style={{ fontSize: 'var(--font-xs)' }}
               >
                 Login
               </button>
@@ -215,7 +198,7 @@ function LandingPage({ onNavigate, user }) {
     if (!companyName.trim()) return;
     setCreating(true);
     try {
-      const data = await import('./services/api').then(m => m.api.createCompany({ name: companyName }));
+      const data = await api.createCompany({ name: companyName });
       // Refresh the auth context so user.company_id is updated
       // (the server linked this admin to the new company)
       await refreshUser();
@@ -290,9 +273,11 @@ function LandingPage({ onNavigate, user }) {
 
 function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
 

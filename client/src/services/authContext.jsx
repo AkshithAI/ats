@@ -56,10 +56,6 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(USER_KEY);
   }
 
-  function getToken() {
-    return token;
-  }
-
   function isAdmin() {
     return user?.role === 'admin';
   }
@@ -92,7 +88,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, logout, getToken, isAdmin, isUser, refreshUser }}>
+    <AuthContext.Provider value={{ user, token, loading, login, logout, isAdmin, isUser, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

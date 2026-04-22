@@ -111,16 +111,19 @@ cd ../client && npm install
 ```
 
 ### 3. Setup Environment Variables
-Create `.env` inside `server/` or leverage defaults handled within the `db.js`.
+Copy the example env file inside `server/`:
+```bash
+cp server/.env.example server/.env
 ```
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=hirepipe
-JWT_SECRET=super_secret_jwt_key_here
+The default `.env` connects to the Docker PostgreSQL instance:
+```
+DATABASE_URL=postgres://ats_user:ats_password@localhost:5433/ats_pipeline
 PORT=3000
+NODE_ENV=development
+DECAY_SWEEP_INTERVAL_MS=60000
+JWT_SECRET=replace-me-with-a-secure-random-string
 ```
+> **Note:** `DATABASE_URL` is the only database configuration the server reads. Individual `DB_USER`/`DB_HOST` variables are not used.
 
 ### 4. Run Database Migrations & Seed
 

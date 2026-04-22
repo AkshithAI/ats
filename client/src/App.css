@@ -104,6 +104,48 @@
   right: 0;
 }
 
+/* ─── Header User Navigation ─────────────────────────────────────────────── */
+.app-nav-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-left: 1px solid var(--bg-glass-border);
+  padding-left: var(--space-md);
+  margin-left: var(--space-sm);
+}
+
+.app-nav-user-info {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-nav-role-badge {
+  color: white;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.app-nav-role-badge.role-admin {
+  background: var(--accent-gradient);
+}
+
+.app-nav-role-badge.role-user {
+  background: var(--color-active);
+}
+
+.app-nav-action-btn {
+  font-size: var(--font-xs);
+  margin-left: var(--space-md);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .landing-title {
     font-size: 2.5rem;

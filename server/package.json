@@ -9,7 +9,10 @@
     "migrate:up": "node-pg-migrate up --migrations-dir migrations --migration-file-language js",
     "migrate:down": "node-pg-migrate down --migrations-dir migrations --migration-file-language js",
     "migrate:create": "node-pg-migrate create --migrations-dir migrations --migration-file-language js",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "test": "node tests/test_suite.js && node tests/test_concurrency.js",
+    "test:core": "node tests/test_suite.js",
+    "test:concurrency": "node tests/test_concurrency.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
